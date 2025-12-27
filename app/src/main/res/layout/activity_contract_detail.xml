@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Заголовок с кнопкой редактирования -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="24dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/contractTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Title contract"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center" />
+
+        <Button
+            android:id="@+id/editButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="Edit" />
+
+    </LinearLayout>
+
+    <!-- Parties -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Parties"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/partiesValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Parties Value"
+        android:layout_marginBottom="16dp"
+        android:textSize="14sp" />
+
+    <!-- Description Contract -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Description Contract"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/descriptionValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Description Value"
+        android:layout_marginBottom="16dp"
+        android:textSize="14sp" />
+
+    <!-- Concluded (дата создания) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Concluded"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/concludedValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Concluded Date"
+        android:layout_marginBottom="16dp"
+        android:textSize="14sp" />
+
+    <!-- Expires (date end) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Expires"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/expiresValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Expires Date"
+        android:layout_marginBottom="16dp"
+        android:textSize="14sp" />
+
+    <!-- Created by (кем создан и когда) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Created by"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/createdByValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Created by User on Date"
+        android:layout_marginBottom="16dp"
+        android:textSize="14sp" />
+
+    <!-- Статус контракта с выравниванием по центру -->
+    <TextView
+        android:id="@+id/statusValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"
+        android:padding="8dp"
+        android:background="@drawable/rounded_corner_background"
+        android:textColor="#FFFFFF" />
+
+    <!-- Пустое пространство для заполнения -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Нижнее меню с кнопками -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="#f0f0f0">
+
+        <Button
+            android:id="@+id/terminateButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Расторгнуть"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="#FF6B6B"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/commentButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Comment"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

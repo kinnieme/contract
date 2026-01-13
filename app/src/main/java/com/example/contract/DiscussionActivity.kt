@@ -2,7 +2,6 @@ package com.example.contract
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -25,7 +24,6 @@ class DiscussionActivity : AppCompatActivity() {
     private lateinit var sessionManager: SessionManager
     private lateinit var commentsRecyclerView: RecyclerView
     private lateinit var commentInput: EditText
-    private lateinit var sendCommentButton: Button
     private lateinit var commentAdapter: CommentAdapter
     private var contractId: Long = -1
     private var currentUser: User? = null
@@ -65,24 +63,38 @@ class DiscussionActivity : AppCompatActivity() {
         // Load comments for this contract
         loadComments()
 
-        // Set up send button click listener
-        setupClickListeners()
+        // Set up comment input listeners
+        setupCommentInputListeners()
     }
 
     private fun initViews() {
         commentsRecyclerView = findViewById(R.id.commentsRecyclerView)
         commentInput = findViewById(R.id.commentInput)
-        sendCommentButton = findViewById(R.id.sendCommentButton)
     }
 
-    private fun setupClickListeners() {
-        sendCommentButton.setOnClickListener {
-            sendComment()
+    private fun setupCommentInputListeners() {
+        commentInput.setOnEditorActionListener { _, actionId, event ->
+            if (actionId == android.R.id.closeButton || event?.keyCode == android.view.KeyEvent.KEYCODE_ENTER) {
+                if (event?.action == android.view.KeyEvent.ACTION_DOWN) {
+                    sendComment()
+                }
+                true
+            } else {
+                false
+            }
+        }
+
+        commentInput.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) {
+                // Optional: Send comment when focus is lost and there's text
+                if (commentInput.text.toString().trim().isNotEmpty()) {
+                    sendComment()
+                }
+            }
         }
     }
-
     private fun loadComments() {
-        CoroutineScope(Dispatchers.IO).launch {
+        CoroutineScope(Dispatchers.IO).launch   {
             try {
                 val comments = database.commentDao().getByContractId(contractId)
                 

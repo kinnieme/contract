@@ -44,6 +44,14 @@ class ContractAdapter(
             endDateTextView.text = contract.dateEnd
             numberTextView.text = contract.number
             
+            // Set background based on status
+            when (contract.status.lowercase()) {
+                "current" -> statusTextView.setBackgroundResource(R.drawable.status_current_background)
+                "terminated" -> statusTextView.setBackgroundResource(R.drawable.status_terminated_background)
+                "expired" -> statusTextView.setBackgroundResource(R.drawable.status_expired_background)
+                else -> statusTextView.setBackgroundResource(R.drawable.status_current_background) // default
+            }
+            
             // Устанавливаем обработчик клика на весь элемент
             itemView.setOnClickListener {
                 onItemClick(contract)

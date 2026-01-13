@@ -225,14 +225,14 @@ class ContractDetailActivity : AppCompatActivity() {
     }
  
     private fun setStatusBackgroundColor(status: String) {
-        val colorRes = when (status.lowercase()) {
-            "current" -> R.color.green
-            "expired" -> R.color.red
-            "terminated" -> R.color.gray
-            "recent" -> R.color.blue
-            else -> R.color.gray
+        val drawableRes = when (status.lowercase()) {
+            "current" -> R.drawable.status_current_background
+            "expired" -> R.drawable.status_expired_background
+            "terminated" -> R.drawable.status_terminated_background
+            "recent" -> R.drawable.status_current_background // используем тот же цвет, что и для current
+            else -> R.drawable.status_current_background // по умолчанию
         }
-        statusValue.setBackgroundResource(colorRes)
+        statusValue.setBackgroundResource(drawableRes)
     }
 
     private fun terminateContract() {

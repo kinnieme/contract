@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -18,17 +19,24 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Title contract"
-            android:textSize="20sp"
+            android:text="Name Of Contract"
+            android:textSize="32sp"
             android:textStyle="bold"
-            android:gravity="center" />
+            android:gravity="center"
+            android:fontFamily="@font/nunito"
+            android:textColor="@color/main_gray" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/editButton"
+            style="?attr/materialIconButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:text="Edit" />
+            android:contentDescription="Edit"
+            app:icon="@drawable/edit"
+            app:iconGravity="textStart"
+            app:iconSize="24dp"
+            app:iconTint="@null" />
 
     </LinearLayout>
 
@@ -37,9 +45,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Parties"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        android:textSize="24sp"
+        android:layout_marginBottom="4dp"
+        android:fontFamily="@font/nunito_medium"
+        android:textColor="@color/main_gray" />
 
     <TextView
         android:id="@+id/partiesValue"
@@ -47,16 +56,19 @@
         android:layout_height="wrap_content"
         android:text="Parties Value"
         android:layout_marginBottom="16dp"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        android:fontFamily="@font/nunito_light"
+        android:textColor="@color/main_gray_2" />
 
     <!-- Description Contract -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Description Contract"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        android:textSize="24sp"
+        android:layout_marginBottom="4dp"
+        android:fontFamily="@font/nunito_medium"
+        android:textColor="@color/main_gray" />
 
     <TextView
         android:id="@+id/descriptionValue"
@@ -64,16 +76,19 @@
         android:layout_height="wrap_content"
         android:text="Description Value"
         android:layout_marginBottom="16dp"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        android:fontFamily="@font/nunito_light"
+        android:textColor="@color/main_gray_2" />
 
     <!-- Concluded (дата создания) -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Concluded"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        android:textSize="24sp"
+        android:layout_marginBottom="4dp"
+        android:fontFamily="@font/nunito_medium"
+        android:textColor="@color/main_gray" />
 
     <TextView
         android:id="@+id/concludedValue"
@@ -81,16 +96,19 @@
         android:layout_height="wrap_content"
         android:text="Concluded Date"
         android:layout_marginBottom="16dp"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        android:fontFamily="@font/nunito_light"
+        android:textColor="@color/main_gray_2" />
 
     <!-- Expires (date end) -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Expires"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        android:textSize="24sp"
+        android:layout_marginBottom="4dp"
+        android:fontFamily="@font/nunito_medium"
+        android:textColor="@color/main_gray" />
 
     <TextView
         android:id="@+id/expiresValue"
@@ -98,16 +116,19 @@
         android:layout_height="wrap_content"
         android:text="Expires Date"
         android:layout_marginBottom="16dp"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        android:fontFamily="@font/nunito_light"
+        android:textColor="@color/main_gray_2" />
 
     <!-- Created by (кем создан и когда) -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Created by"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        android:textSize="24sp"
+        android:layout_marginBottom="4dp"
+        android:fontFamily="@font/nunito_medium"
+        android:textColor="@color/main_gray" />
 
     <TextView
         android:id="@+id/createdByValue"
@@ -115,20 +136,22 @@
         android:layout_height="wrap_content"
         android:text="Created by User on Date"
         android:layout_marginBottom="16dp"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        android:fontFamily="@font/nunito_light"
+        android:textColor="@color/main_gray_2" />
 
     <!-- Статус контракта с выравниванием по центру -->
     <TextView
         android:id="@+id/statusValue"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="60dp"
         android:text="Status"
         android:textSize="16sp"
         android:textStyle="bold"
         android:gravity="center"
         android:layout_marginBottom="24dp"
         android:padding="8dp"
-        android:background="@drawable/rounded_corner_background"
+        android:background="@drawable/status_current_background"
         android:textColor="#FFFFFF" />
 
     <!-- Пустое пространство для заполнения -->
@@ -155,13 +178,18 @@
             android:backgroundTint="#FF6B6B"
             android:textColor="#FFFFFF" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/commentButton"
+            style="?attr/materialIconButtonStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Comment"
-            android:layout_marginStart="8dp" />
+            android:layout_marginStart="8dp"
+            android:contentDescription="Comment"
+            app:icon="@drawable/comment"
+            app:iconGravity="textStart"
+            app:iconSize="24dp"
+            app:iconTint="@null" />
 
     </LinearLayout>
 

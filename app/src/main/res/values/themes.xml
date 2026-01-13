@@ -1,9 +1,44 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Contract" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Set background color -->
+        <item name="android:windowBackground">@color/main_white</item>
+        <item name="colorOnSurface">@color/main_gray</item>
+        
+        <!-- Primary color -->
+        <item name="colorPrimary">@color/main_red</item>
+        <item name="colorPrimaryVariant">@color/red_2</item>
+        <item name="colorOnPrimary">@color/white</item>
+        
+        <!-- Secondary colors -->
+        <item name="colorSecondary">@color/green</item>
+        <item name="colorSecondaryVariant">@color/blue</item>
+        <item name="colorOnSecondary">@color/white</item>
+        
+        <!-- Custom font attributes -->
+        <item name="ralewayFont">@font/raleway</item>
+        <item name="nunitoFont">@font/nunito</item>
     </style>
 
     <style name="Theme.Contract" parent="Base.Theme.Contract" />
+    
+    <!-- Style for headers using Raleway font -->
+    <style name="TextAppearance.Headline" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/raleway</item>
+        <item name="android:fontFamily">@font/raleway</item>
+        <item name="android:textColor">@color/main_gray</item>
+    </style>
+    
+    <!-- Style for regular text using Nunito font -->
+    <style name="TextAppearance.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:textColor">@color/main_gray_2</item>
+    </style>
+    
+    <!-- Style for buttons -->
+    <style name="Widget.Contract.Button" parent="Widget.Material3.Button">
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+    </style>
 </resources>

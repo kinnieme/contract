@@ -56,4 +56,7 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    
+    // Добавляем библиотеку для работы с Google Fonts
+    // implementation(libs.androidx.fonts.google)  // Removed as this dependency doesn't exist
 }

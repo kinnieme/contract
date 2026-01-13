@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -9,10 +10,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Home"
-        android:textSize="24sp"
+        android:textSize="40sp"
         android:textStyle="bold"
         android:gravity="center"
-        android:padding="16dp" />
+        android:padding="16dp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/main_gray" />
 
     <!-- Поиск и фильтр -->
     <LinearLayout
@@ -25,82 +28,116 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginEnd="8dp">
+            android:layout_marginEnd="8dp"
+            android:elevation="2dp"
+            android:translationZ="10dp">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/searchInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Search" />
+                android:hint="Search"
+                android:fontFamily="sans-serif-light"
+                android:textSize="14sp"
+                android:background="@drawable/search_field_with_border"
+                android:padding="12dp" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/filterButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Filter" />
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:backgroundTint="@color/blue"
+            android:contentDescription="Filter"
+            android:padding="10dp"
+            app:icon="@drawable/filter"
+            app:iconGravity="textTop"
+            app:iconSize="24dp" />
 
     </LinearLayout>
 
     <!-- Кнопки фильтрации по статусу -->
+
+    <!-- Заголовок списка контрактов -->
+
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="40dp"
+        android:background="@drawable/status_filter_background"
+        android:elevation="2dp"
+        android:gravity="center"
         android:orientation="horizontal"
-        android:padding="16dp"
-        android:gravity="center">
-
-        <Button
-            android:id="@+id/recentButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="4dp"
-            android:text="Recent" />
+        android:layout_marginHorizontal="12dp"
+        android:translationZ="10dp">
 
         <Button
             android:id="@+id/currentButton"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:text="Current" />
-
-        <Button
-            android:id="@+id/expiredButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:text="Expired" />
+            android:backgroundTint="@color/main_white"
+            android:fontFamily="sans-serif-light"
+            android:text="Current"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:textSize="12sp" />
 
         <Button
             android:id="@+id/terminatedButton"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:text="Terminated" />
+            android:backgroundTint="@color/main_white"
+            android:fontFamily="sans-serif-light"
+            android:text="Terminated"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/expiredButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="@color/main_white"
+            android:fontFamily="sans-serif-light"
+            android:text="Expired"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/recentButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="@color/main_white"
+            android:fontFamily="sans-serif-light"
+            android:text="Recent"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:textSize="12sp" />
 
     </LinearLayout>
 
-    <!-- Заголовок списка контрактов -->
     <TextView
         android:id="@+id/contractListTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="All Contracts"
-        android:textSize="18sp"
+        android:text="Recent Contracts"
+        android:textSize="16sp"
         android:textStyle="bold"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp" />
+        android:textColor="#242424"
+        android:fontFamily="@font/nunito"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        />
 
     <!-- Список контрактов -->
+
+    <!-- Нижнее меню -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/contractRecyclerView"
         android:layout_width="match_parent"
@@ -108,38 +145,56 @@
         android:layout_weight="1"
         android:padding="8dp" />
 
-    <!-- Нижнее меню -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="60dp"
+        android:background="@drawable/status_filter_background"
+        android:elevation="2dp"
+        android:gravity="center"
         android:orientation="horizontal"
-        android:padding="16dp"
-        android:background="#f0f0f0">
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="36dp"
+        android:translationZ="10dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/exitButton"
+            style="?attr/materialIconButtonStyle"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginEnd="8dp"
-            android:text="Exit" />
+            android:contentDescription="Exit"
+            app:icon="@drawable/exit"
+            app:iconGravity="textStart"
+            app:iconSize="24dp"
+            app:iconTint="@null" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/settingsButton"
+            style="?attr/materialIconButtonStyle"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginStart="4dp"
             android:layout_marginEnd="4dp"
-            android:text="Settings" />
+            android:contentDescription="Settings"
+            app:icon="@drawable/settings"
+            app:iconGravity="textStart"
+            app:iconSize="24dp"
+            app:iconTint="@null" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/newContractButton"
+            style="?attr/materialIconButtonStyle"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginStart="8dp"
-            android:text="New Contract" />
+            android:contentDescription="New Contract"
+            app:icon="@drawable/resource_new"
+            app:iconGravity="textStart"
+            app:iconSize="24dp"
+            app:iconTint="@null" />
 
     </LinearLayout>
 

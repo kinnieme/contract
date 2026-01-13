@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Main background color -->
+    <color name="main_white">#EEEEEE</color>
+    
+    <!-- Main text colors -->
+    <color name="main_gray">#242424</color>
+    <color name="main_gray_2">#4E4E4E</color>
+    
+    <!-- Accent colors -->
+    <color name="main_red">#943535</color>
+    <color name="green">#70A472</color>
+    <color name="red_2">#FF7E7E</color>
+    <color name="orange">#FFB06B</color>
+    <color name="blue">#77B3D0</color>
+    
+    <!-- Default colors for compatibility -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -9,8 +24,12 @@
     <color name="white">#FFFFFFFF</color>
     
     <!-- Цвета для статуса контрактов -->
-    <color name="green">#4CAF50</color>
+    <color name="green_old">#4CAF50</color>
+    <color name="red_old">#F44336</color>
+    <color name="gray_old">#9E9E9E</color>
+    <color name="blue_old">#2196F3</color>
+    
+    <!-- Цвета, используемые в ContractDetailActivity -->
     <color name="red">#F44336</color>
     <color name="gray">#9E9E9E</color>
-    <color name="blue">#2196F3</color>
 </resources>

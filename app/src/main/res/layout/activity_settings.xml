@@ -6,79 +6,138 @@
     android:padding="16dp">
 
     <TextView
+        android:id="@+id/textViewSettingsTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Settings"
-        android:textSize="24sp"
+        android:text="@string/settings_title"
+        android:textSize="40sp"
         android:textStyle="bold"
+        android:fontFamily="@font/nunito"
+        android:textColor="#242424"
         android:gravity="center"
-        android:layout_marginBottom="32dp" />
+        android:layout_marginBottom="32dp"
+        android:importantForAccessibility="yes" />
 
-    <!-- Reminder of the approaching deadline -->
+    <!-- First Settings Block -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="24dp"
-        android:gravity="center_vertical">
+        android:minHeight="48dp"
+        android:orientation="vertical"
+        android:background="@drawable/settings_block_background"
+        android:padding="16dp"
+        android:layout_marginBottom="16dp">
 
-        <TextView
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Reminder of the approaching deadline"
-            android:textSize="16sp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <Switch
-            android:id="@+id/switchDeadlineReminder"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true" />
+            <TextView
+                android:id="@+id/textViewDeadlineReminder"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/deadline_reminder_text"
+                android:textSize="12sp"
+                android:fontFamily="@font/nunito"
+                android:textColor="#000000"
+                android:layout_marginEnd="8dp"
+                android:importantForAccessibility="yes" />
+
+            <Switch
+                android:id="@+id/switchDeadlineReminder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:importantForAccessibility="yes" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
-    <!-- Reminder of the new comments -->
+    <!-- Second Settings Block -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="24dp"
-        android:gravity="center_vertical">
+        android:minHeight="48dp"
+        android:orientation="vertical"
+        android:background="@drawable/settings_block_background"
+        android:padding="16dp"
+        android:layout_marginBottom="16dp">
 
-        <TextView
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Reminder of the new comments"
-            android:textSize="16sp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <Switch
-            android:id="@+id/switchCommentReminder"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true" />
+            <TextView
+                android:id="@+id/textViewCommentReminder"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/comment_reminder_text"
+                android:textSize="12sp"
+                android:fontFamily="@font/nunito"
+                android:textColor="#000000"
+                android:layout_marginEnd="8dp"
+                android:importantForAccessibility="yes" />
+
+            <Switch
+                android:id="@+id/switchCommentReminder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:importantForAccessibility="yes" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
-    <!-- Role control -->
+    <!-- Third Settings Block -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="24dp"
-        android:gravity="center_vertical">
+        android:minHeight="48dp"
+        android:orientation="vertical"
+        android:background="@drawable/settings_block_background"
+        android:padding="16dp">
 
-        <TextView
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Role control"
-            android:textSize="16sp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <Button
-            android:id="@+id/btnEditRole"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Edit"
-            android:backgroundTint="@color/purple_500" />
+            <TextView
+                android:id="@+id/textViewRoleControl"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/role_control_text"
+                android:textSize="12sp"
+                android:fontFamily="@font/nunito"
+                android:textColor="#000000"
+                android:layout_marginEnd="8dp"
+                android:importantForAccessibility="yes" />
+
+            <TextView
+                android:id="@+id/btnEditRole"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/edit_button_text"
+                android:fontFamily="@font/nunito"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:textColor="#000000"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>

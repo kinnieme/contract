@@ -24,7 +24,7 @@ class EditContractActivity : AppCompatActivity() {
     private lateinit var editNumber: TextInputEditText
     private lateinit var editParties: TextInputEditText
     private lateinit var editDescription: TextInputEditText
-    private lateinit var editDateEnd: TextView
+    private lateinit var editDateEnd: TextInputEditText
     private lateinit var saveButton: Button
     
     private var contractId: Long = -1
@@ -116,7 +116,7 @@ class EditContractActivity : AppCompatActivity() {
                         editNumber.setText(contract.number)
                         editParties.setText(contract.parties)
                         editDescription.setText(contract.description)
-                        editDateEnd.text = contract.dateEnd
+                        editDateEnd.setText(contract.dateEnd)
                     }
                 } ?: run {
                     launch(Dispatchers.Main) {
@@ -136,6 +136,13 @@ class EditContractActivity : AppCompatActivity() {
 
     private fun setupClickListeners() {
         // Обработчик для выбора даты
+        editDateEnd.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                showDatePicker()
+            }
+        }
+
+        // Also allow clicking to open date picker
         editDateEnd.setOnClickListener {
             showDatePicker()
         }
@@ -161,7 +168,7 @@ class EditContractActivity : AppCompatActivity() {
                 val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
                 val dateString = dateFormat.format(selectedDate.time)
                 
-                editDateEnd.text = dateString
+                editDateEnd.setText(dateString)
             },
             year, month, day
         )
@@ -174,7 +181,7 @@ class EditContractActivity : AppCompatActivity() {
         val number = editNumber.text.toString().trim()
         val parties = editParties.text.toString().trim()
         val description = editDescription.text.toString().trim()
-        val dateEnd = editDateEnd.text.toString().trim()
+        val dateEnd = editDateEnd.text?.toString()?.trim() ?: ""
 
         // Проверка на пустые поля
         if (title.isEmpty() || number.isEmpty() || parties.isEmpty() || description.isEmpty() || dateEnd.isEmpty()) {

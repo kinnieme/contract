@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">contract</string>
+    <string name="settings_title">Settings</string>
+    <string name="deadline_reminder_text">Reminder of the approaching deadline</string>
+    <string name="comment_reminder_text">Reminder of the new comments</string>
+    <string name="role_control_text">Role control</string>
+    <string name="edit_button_text">Edit</string>
 </resources>

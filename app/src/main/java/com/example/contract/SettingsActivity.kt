@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.Switch
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.contract.database.AppDatabase
 import com.example.contract.utils.SessionManager
@@ -17,7 +17,7 @@ class SettingsActivity : AppCompatActivity() {
 
     private lateinit var switchDeadlineReminder: Switch
     private lateinit var switchCommentReminder: Switch
-    private lateinit var btnEditRole: Button
+    private lateinit var btnEditRole: TextView
 
     private val sharedPreferencesName = "SettingsPrefs"
     private val deadlineReminderKey = "deadline_reminder"
@@ -31,6 +31,10 @@ class SettingsActivity : AppCompatActivity() {
         switchDeadlineReminder = findViewById(R.id.switchDeadlineReminder)
         switchCommentReminder = findViewById(R.id.switchCommentReminder)
         btnEditRole = findViewById(R.id.btnEditRole)
+        
+        // Make the TextView clickable and focusable
+        btnEditRole.isClickable = true
+        btnEditRole.isFocusable = true
 
         // Load saved preferences
         loadPreferences()

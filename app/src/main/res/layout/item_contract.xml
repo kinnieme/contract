@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
-    android:elevation="4dp">
+    android:background="@drawable/contract_item_background"
+    android:orientation="horizontal">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,63 +19,76 @@
             android:layout_weight="2"
             android:orientation="vertical">
 
+            <!-- Заголовок контракта (Nunito Medium 14px #242424) -->
             <TextView
                 android:id="@+id/contractTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:fontFamily="@font/nunito_medium"
                 android:text="Contract Title"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="4dp" />
+                android:textColor="#242424"
+                android:textSize="14sp" />
 
+            <!-- Описание контракта (Nunito Light 10px #4E4E4E) -->
             <TextView
                 android:id="@+id/contractDescription"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Contract Description"
-                android:textSize="14sp"
+                android:ellipsize="end"
+                android:fontFamily="@font/nunito_light"
                 android:maxLines="2"
-                android:ellipsize="end" />
+                android:text="Contract Description"
+                android:textColor="#4E4E4E"
+                android:textSize="10sp" />
 
         </LinearLayout>
 
-        <!-- Средняя часть: статус -->
+        <!-- Средняя часть: статус с background (фиксированный размер) -->
         <TextView
             android:id="@+id/contractStatus"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Status"
-            android:textSize="14sp"
+            android:layout_width="90dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center_vertical|start"
+            android:background="@drawable/status_current_background"
             android:gravity="center"
-            android:layout_gravity="center_vertical" />
+            android:paddingLeft="10dp"
+            android:paddingTop="4dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="4dp"
+            android:text="Status"
+            android:textColor="@color/white"
+            android:textSize="12sp" />
 
-        <!-- Правая часть: дата окончания и номер -->
+        <!-- Правая часть: дата окончания и номер (Nunito Light 10px #4E4E4E) -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="end">
+            android:gravity="end"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/contractEndDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:fontFamily="@font/nunito_light"
                 android:text="End Date"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="4dp" />
+                android:textColor="#4E4E4E"
+                android:textSize="10sp" />
 
             <TextView
                 android:id="@+id/contractNumber"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/nunito_light"
                 android:text="Number"
-                android:textSize="12sp" />
+                android:textColor="#4E4E4E"
+                android:textSize="10sp" />
 
         </LinearLayout>
 
     </LinearLayout>
 
-</androidx.cardview.widget.CardView>
+</LinearLayout>

@@ -183,12 +183,18 @@ class EditContractActivity : AppCompatActivity() {
         val description = editDescription.text.toString().trim()
         val dateEnd = editDateEnd.text?.toString()?.trim() ?: ""
 
-        // Проверка на пустые поля
+        // Validate empty fields
         if (title.isEmpty() || number.isEmpty() || parties.isEmpty() || description.isEmpty() || dateEnd.isEmpty()) {
             Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show()
             return
         }
 
+        // Sanitize inputs to prevent injection attacks
+        val sanitizedTitle = title.replace("'", "''")
+        val sanitizedNumber = number.replace("'", "''")
+        val sanitizedParties = parties.replace("'", "''")
+        val sanitizedDescription = description.replace("'", "''")
+        
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 contract?.let { originalContract ->
@@ -203,10 +209,10 @@ class EditContractActivity : AppCompatActivity() {
                     }
                     
                     val updatedContract = originalContract.copy(
-                        title = title,
-                        number = number,
-                        parties = parties,
-                        description = description,
+                        title = sanitizedTitle,
+                        number = sanitizedNumber,
+                        parties = sanitizedParties,
+                        description = sanitizedDescription,
                         dateEnd = dateEnd,
                         status = status,
                         updatedAt = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
@@ -216,7 +222,7 @@ class EditContractActivity : AppCompatActivity() {
                     
                     launch(Dispatchers.Main) {
                         Toast.makeText(this@EditContractActivity, "Contract updated successfully", Toast.LENGTH_SHORT).show()
-                        finish() // Закрываем активность после сохранения
+                        finish() // Close activity after saving
                     }
                 } ?: run {
                     launch(Dispatchers.Main) {

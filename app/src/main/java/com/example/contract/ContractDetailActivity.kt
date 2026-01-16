@@ -241,7 +241,7 @@ class ContractDetailActivity : AppCompatActivity() {
             .setTitle("Расторжение контракта")
             .setMessage("Вы уверены, что хотите расторгнуть этот контракт?")
             .setPositiveButton("Да") { _, _ ->
-                // Обновляем статус контракта на "Terminated" в базе данных
+                // Update contract status to "Terminated" in the database
                 CoroutineScope(Dispatchers.IO).launch {
                     try {
                         val contractDao = database.contractDao()
@@ -250,11 +250,11 @@ class ContractDetailActivity : AppCompatActivity() {
                             val updatedContract = contract.copy(status = "Terminated")
                             contractDao.update(updatedContract)
                             
-                            // Обновляем интерфейс в основном потоке
+                            // Update UI in the main thread
                             launch(Dispatchers.Main) {
                                 statusValue.text = "Terminated"
                                 setStatusBackgroundColor("Terminated")
-                                Toast.makeText(this@ContractDetailActivity, "Контракт расторгнут", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this@ContractDetailActivity, "Contract terminated", Toast.LENGTH_SHORT).show()
                                 
                                 // Hide the terminate button since the contract is terminated
                                 terminateButton.visibility = android.view.View.GONE
@@ -263,7 +263,7 @@ class ContractDetailActivity : AppCompatActivity() {
                     } catch (e: Exception) {
                         e.printStackTrace()
                         launch(Dispatchers.Main) {
-                            Toast.makeText(this@ContractDetailActivity, "Ошибка при расторжении контракта", Toast.LENGTH_LONG).show()
+                            Toast.makeText(this@ContractDetailActivity, "Error terminating contract", Toast.LENGTH_LONG).show()
                         }
                     }
                 }

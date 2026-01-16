@@ -5,6 +5,7 @@ import com.example.contract.models.Comment
 
 @Dao
 interface CommentDao {
+
     @Query("SELECT * FROM comments")
     suspend fun getAll(): List<Comment>
 

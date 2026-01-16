@@ -5,6 +5,7 @@ import com.example.contract.models.User
 
 @Dao
 interface UserDao {
+
     @Query("SELECT * FROM users")
     suspend fun getAll(): List<User>
 
@@ -16,7 +17,6 @@ interface UserDao {
 
     @Query("SELECT * FROM users WHERE login = :login")
     suspend fun findByLogin(login: String): User?
-
 
     @Insert
     suspend fun insert(user: User): Long

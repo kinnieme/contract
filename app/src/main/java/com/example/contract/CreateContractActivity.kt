@@ -139,34 +139,40 @@ class CreateContractActivity : AppCompatActivity() {
         val description = descriptionInput.text.toString().trim()
         val dateEnd = dateEndInput.text.toString().trim()
 
-        // Проверка обязательных полей
+        // Validate required fields
         if (title.isEmpty() || number.isEmpty() || parties.isEmpty() || description.isEmpty() || dateEnd.isEmpty()) {
             Toast.makeText(this, "Please fill in all required fields", Toast.LENGTH_SHORT).show()
             return
         }
 
-        // Получаем ID текущего пользователя из SessionManager
+        // Sanitize inputs to prevent injection attacks
+        val sanitizedTitle = title.replace("'", "''")
+        val sanitizedNumber = number.replace("'", "''")
+        val sanitizedParties = parties.replace("'", "''")
+        val sanitizedDescription = description.replace("'", "''")
+        
+        // Get current user ID from SessionManager
         val userId = sessionManager.userId
         if (userId == -1L) {
             Toast.makeText(this, "User not found", Toast.LENGTH_SHORT).show()
             return
         }
 
-        // Создаем новый контракт с автоматическим заполнением полей
+        // Create new contract with automatic field filling
         val newContract = Contract(
-            title = title,
-            number = number,
-            parties = parties,
-            description = description,
-            status = "Current", // Автоматически устанавливаем статус "Current"
-            dateStart = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()), // Текущая дата
+            title = sanitizedTitle,
+            number = sanitizedNumber,
+            parties = sanitizedParties,
+            description = sanitizedDescription,
+            status = "Current", // Automatically set status to "Current"
+            dateStart = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()), // Current date
             dateEnd = dateEnd,
-            createdBy = userId, // ID текущего пользователя
-            createdAt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date()), // Текущая дата и время
-            updatedAt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date()) // Текущая дата и время
+            createdBy = userId, // Current user's ID
+            createdAt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date()), // Current date and time
+            updatedAt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date()) // Current date and time
         )
 
-        // Сохраняем контракт в базе данных
+        // Save contract to database
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 database.contractDao().insert(newContract)
@@ -174,7 +180,7 @@ class CreateContractActivity : AppCompatActivity() {
                 launch(Dispatchers.Main) {
                     Toast.makeText(this@CreateContractActivity, "Contract saved successfully", Toast.LENGTH_SHORT).show()
                     
-                    // Переход на домашнюю страницу после сохранения
+                    // Navigate to home page after saving
                     val intent = Intent(this@CreateContractActivity, HomeActivity::class.java)
                     startActivity(intent)
                     finish()

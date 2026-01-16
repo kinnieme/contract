@@ -2,6 +2,8 @@ package com.example.contract
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -14,6 +16,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
+/**
+ * Home activity that displays the list of contracts with filtering and search capabilities.
+ * This is the main dashboard screen after successful authentication.
+ */
 class HomeActivity : AppCompatActivity() {
     private lateinit var database: AppDatabase
     private lateinit var sessionManager: SessionManager
@@ -30,44 +36,44 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var settingsButton: Button
     private lateinit var newContractButton: Button
 
-    private var currentFilter = "Recent" // по умолчанию показываем последние контракты
+    private var currentFilter = "Recent" // By default, show the most recent contracts
     private var searchQuery = ""
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
-        // Инициализация базы данных и сессии
+        // Initialize database and session manager
         database = AppDatabase.getDatabase(applicationContext)
         sessionManager = SessionManager(this)
 
-        // Проверяем, авторизован ли пользователь
+        // Check if user is logged in
         if (!sessionManager.isLoggedIn) {
-            val intent = Intent(this@HomeActivity, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
+            navigateToLogin()
             return
         }
 
-        // Инициализация элементов интерфейса
-        initViews()
- 
-        // Инициализация RecyclerView
-        initRecyclerView()
- 
-        // Настройка обработчиков событий
+        // Initialize UI components
+        initializeViews()
+        
+        // Initialize RecyclerView
+        initializeRecyclerView()
+        
+        // Setup event listeners
         setupClickListeners()
- 
+        
         // Check user role to determine if new contract button should be visible
         checkUserPermissions()
- 
-        // Устанавливаем начальный фильтр "Recent" и загружаем контракты
+        
+        // Set initial filter "Recent" and load contracts
         contractListTitle.text = "${currentFilter} Contracts"
         loadContracts()
     }
 
-    private fun initViews() {
+    /**
+     * Initializes all UI components by finding them in the layout
+     */
+    private fun initializeViews() {
         contractRecyclerView = findViewById(R.id.contractRecyclerView)
         contractListTitle = findViewById(R.id.contractListTitle)
         searchInput = findViewById(R.id.searchInput)
@@ -80,10 +86,9 @@ class HomeActivity : AppCompatActivity() {
         settingsButton = findViewById(R.id.settingsButton)
         newContractButton = findViewById(R.id.newContractButton)
         
-        // Настройка поля поиска
-        searchInput.setOnKeyListener { _, _, event ->
-            if (event.action == android.view.KeyEvent.ACTION_DOWN &&
-                event.keyCode == android.view.KeyEvent.KEYCODE_ENTER) {
+        // Setup search field
+        searchInput.setOnKeyListener { _, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_ENTER) {
                 searchQuery = searchInput.text.toString()
                 loadContracts()
                 return@setOnKeyListener true
@@ -92,9 +97,12 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
-    private fun initRecyclerView() {
+    /**
+     * Initializes the RecyclerView with adapter and layout manager
+     */
+    private fun initializeRecyclerView() {
         contractAdapter = ContractAdapter { contract ->
-            // Обработчик клика по контракту - открываем экран деталей
+            // Click handler for contract - opens detail screen
             val intent = Intent(this, ContractDetailActivity::class.java)
             intent.putExtra("CONTRACT_ID", contract.id)
             startActivity(intent)
@@ -104,7 +112,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun setupClickListeners() {
-        // Обработчики для кнопок фильтрации по статусу
+        // Handlers for status filtering buttons
         recentButton.setOnClickListener {
             filterContracts("Recent")
         }
@@ -118,36 +126,33 @@ class HomeActivity : AppCompatActivity() {
             filterContracts("Terminated")
         }
 
-        // Обработчики для нижнего меню
+        // Handlers for bottom menu
         exitButton.setOnClickListener {
-            // Выход из аккаунта - устанавливаем статус неавторизованного пользователя
+            // Logout - set unauthenticated user status
             // If remember me was not checked, clear the entire session; otherwise just log out
             if (!sessionManager.isRememberMe) {
                 sessionManager.clearSession()
             } else {
                 sessionManager.logout()
             }
-            val intent = Intent(this, LoginActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
-            finish()
+            navigateToLogin()
         }
 
         settingsButton.setOnClickListener {
-            // Переход на страницу настроек
+            // Navigate to settings page
             val intent = Intent(this, SettingsActivity::class.java)
             startActivity(intent)
         }
 
         newContractButton.setOnClickListener {
-            // Переход на страницу создания нового контракта
+            // Navigate to create new contract page
             val intent = Intent(this, CreateContractActivity::class.java)
             startActivity(intent)
         }
 
         filterButton.setOnClickListener {
-            // Пока что просто показываем функцию фильтрации
-            // В будущем можно реализовать расширенные фильтры
+            // For now just show filtering functionality
+            // Extended filters can be implemented in the future
         }
     }
 
@@ -162,11 +167,11 @@ class HomeActivity : AppCompatActivity() {
             try {
                 var contracts = when (currentFilter) {
                     "All" -> database.contractDao().getAll()
-                    "Recent" -> database.contractDao().getAll().sortedByDescending { it.createdAt } // Сортируем по дате создания (самые свежие вверху)
+                    "Recent" -> database.contractDao().getAll().sortedByDescending { it.createdAt } // Sort by creation date (most recent first)
                     else -> database.contractDao().getAll().filter { it.status == currentFilter }
                 }
                 
-                // Применяем поисковый фильтр, если есть поисковый запрос
+                // Apply search filter if there's a search query
                 if (searchQuery.isNotEmpty()) {
                     contracts = contracts.filter { contract ->
                         contract.title.contains(searchQuery, ignoreCase = true) ||
@@ -197,9 +202,9 @@ class HomeActivity : AppCompatActivity() {
                     launch(Dispatchers.Main) {
                         // Hide the new contract button if user doesn't have permission
                         newContractButton.visibility = if (hasPermission) {
-                            android.view.View.VISIBLE
+                            View.VISIBLE
                         } else {
-                            android.view.View.GONE
+                            View.GONE
                         }
                     }
                 }
@@ -207,5 +212,14 @@ class HomeActivity : AppCompatActivity() {
                 e.printStackTrace()
             }
         }
+    }
+
+    /**
+     * Navigates to the login activity
+     */
+    private fun navigateToLogin() {
+        val intent = Intent(this@HomeActivity, LoginActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 }

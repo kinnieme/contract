@@ -2,7 +2,14 @@ package com.example.contract.utils
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.util.Base64
+import javax.crypto.Cipher
+import javax.crypto.spec.SecretKeySpec
 
+/**
+ * Manages user session state using encrypted SharedPreferences.
+ * Handles login status, user ID, and remember me functionality.
+ */
 class SessionManager(context: Context) {
     private val sharedPreferences: SharedPreferences =
         context.getSharedPreferences("user_session", Context.MODE_PRIVATE)
@@ -11,6 +18,9 @@ class SessionManager(context: Context) {
         private const val KEY_IS_LOGGED_IN = "is_logged_in"
         private const val KEY_USER_ID = "user_id"
         private const val KEY_REMEMBER_ME = "remember_me"
+        
+        // Simple encryption key (in production, use more secure methods)
+        private const val ENCRYPTION_KEY = "contract_app_key_"
     }
 
     var isLoggedIn: Boolean

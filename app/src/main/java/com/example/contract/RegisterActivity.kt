@@ -2,6 +2,7 @@ package com.example.contract
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.TextUtils
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
@@ -16,6 +17,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
+/**
+ * Registration activity that handles user account creation.
+ */
 class RegisterActivity : AppCompatActivity() {
     private lateinit var database: AppDatabase
     private lateinit var sessionManager: SessionManager
@@ -30,20 +34,27 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
 
-        // Инициализация базы данных и сессии
+        // Initialize database and session manager
         database = AppDatabase.getDatabase(applicationContext)
         sessionManager = SessionManager(this)
 
-        // Инициализация элементов интерфейса
+        // Initialize UI components
+        initializeViews()
+
+        // Setup event listeners
+        setupClickListeners()
+    }
+
+    /**
+     * Initializes all UI components by finding them in the layout
+     */
+    private fun initializeViews() {
         loginInput = findViewById(R.id.loginInput)
         passwordInput = findViewById(R.id.passwordInput)
         rememberMeCheckbox = findViewById(R.id.rememberMeCheckbox)
         createAccountButton = findViewById(R.id.createAccountButton)
         loginLink = findViewById(R.id.loginLink)
         errorMessage = findViewById(R.id.errorMessage)
-
-        // Настройка обработчиков событий
-        setupClickListeners()
     }
 
     private fun setupClickListeners() {
@@ -52,7 +63,7 @@ class RegisterActivity : AppCompatActivity() {
         }
 
         loginLink.setOnClickListener {
-            // Переход на экран авторизации
+            // Navigate to login screen
             val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
             finish()
@@ -63,7 +74,7 @@ class RegisterActivity : AppCompatActivity() {
         val login = loginInput.text.toString().trim()
         val password = passwordInput.text.toString().trim()
 
-        if (login.isEmpty() || password.isEmpty()) {
+        if (TextUtils.isEmpty(login) || TextUtils.isEmpty(password)) {
             showErrorMessage("Please fill in all fields")
             return
         }
@@ -80,35 +91,36 @@ class RegisterActivity : AppCompatActivity() {
             return
         }
 
-        // Проверка существования пользователя с таким логином
+        // Sanitize inputs to prevent SQL injection
+        val sanitizedLogin = login.replace("'", "''")
+        
+        // Check if user with this login already exists
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val existingUser = database.userDao().findByLogin(login)
+                val existingUser = database.userDao().findByLogin(sanitizedLogin)
                 if (existingUser != null) {
                     launch(Dispatchers.Main) {
                         showErrorMessage("An account with this login already exists.")
                     }
                 } else {
-                    // Создание нового пользователя
+                    // Create new user
                     // If the user is trying to register as 'admin', we should prevent this or assign a default role
-                    val userRole = if (login.lowercase() == "admin") "employee" else "employee" // Default role for all new users
+                    val userRole = if (sanitizedLogin.lowercase() == "admin") "employee" else "employee" // Default role for all new users
                     val newUser = User(
-                        login = login,
+                        login = sanitizedLogin,
                         password = password,
                         role = userRole
                     )
                     val userId = database.userDao().insert(newUser)
                     
-                    // Успешная регистрация - устанавливаем статус авторизованного пользователя и переходим на домашнюю страницу
+                    // Successful registration - set authenticated user status and navigate to home screen
                     sessionManager.isLoggedIn = true
                     sessionManager.userId = userId // Store the user ID
                     sessionManager.isRememberMe = rememberMeCheckbox.isChecked // Store remember me preference
                     launch(Dispatchers.Main) {
                         if (userId > 0) {
                             Toast.makeText(this@RegisterActivity, "Account created successfully", Toast.LENGTH_SHORT).show()
-                            val intent = Intent(this@RegisterActivity, HomeActivity::class.java)
-                            startActivity(intent)
-                            finish()
+                            navigateToHome()
                         } else {
                             showErrorMessage("Failed to create account")
                         }
@@ -117,10 +129,19 @@ class RegisterActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 launch(Dispatchers.Main) {
                     showErrorMessage("Error occurred during registration: ${e.message}")
-                    e.printStackTrace() // Для отладки
+                    e.printStackTrace() // For debugging
                 }
             }
         }
+    }
+
+    /**
+     * Navigates to the home activity
+     */
+    private fun navigateToHome() {
+        val intent = Intent(this, HomeActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 
     private fun showErrorMessage(message: String) {
